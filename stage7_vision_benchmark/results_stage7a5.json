@@ -1,0 +1,58 @@
+{
+  "tests": {
+    "modes_auto_always_off": "PASSED",
+    "insufficient_memory_fallback": "PASSED",
+    "model_load_failure_fallback": "PASSED",
+    "permission_and_token_reuse": "PASSED",
+    "existing_chat_lazy_vlm": "PASSED (It's 8:45 PM.)",
+    "text_heavy_fast_path": "PASSED (ocr+cv only, cv_ms=171.75)",
+    "model_reuse_and_visuals": "PASSED",
+    "concurrent_protection": "PASSED",
+    "inference_failure_fallback": "PASSED",
+    "unload_and_no_disk_images": "PASSED"
+  },
+  "ram_start_mb": 515.2,
+  "visual_checks": [
+    {
+      "label": "A1_desk_scene",
+      "vlm_ms": 11024.99,
+      "total_ms": 27727.5,
+      "provider": "Groq (text+CV+Florence2)",
+      "ram_mb": 1586.7,
+      "reply": "Objects that are directly identified by the visual analysis | Object | Approximate location (x, y, width, height) | Color | |--------|-------------------------------------------|-------| | Red rectangle | (65, 212, 81, 99) | Red | | Blue rectangle | (235, 152, 171, 104) | Blue | | Green rectangle | (490, 173, 86, 83) | Green | These three saturated-color regions are the only objects that the OpenCV-based heuristic observation reliably detected, and their positions are given in screen-coordinate space (origin at the top-left corner). Additional model-generated description (Florence-2) The Florence-2 caption mentions a cartoon scene containing a laptop (blue screen), a red mug, a brown mug, a potted plant (green leaves in a brown pot), and a brown table on a white background. Because this caption is produced by a generative model and is explicitly marked as \"approximate, not verified,\" it cannot be confirmed from the concrete visual data we have. Therefore, we cannot assert that those items are actually present on the screen. Summary The only objects we can state with confidence are the three colored rectangles (red, blue, and green) at the coordinates listed above. Any other items described by the model-generated caption are uncertain and may not be present."
+    },
+    {
+      "label": "B1_water_cycle",
+      "vlm_ms": 11140.9,
+      "total_ms": 15357.8,
+      "provider": "Groq (text+CV+Florence2)",
+      "ram_mb": 1512.7,
+      "reply": "Illustration overview | Element | Position (approx.) | Label from OCR | Visual cue from OpenCV | Color cues | |--------|-------------------|----------------|------------------------|------------| | Sun | Upper-left (around (73, 135)) | \"Sun\" (high confidence) | Appears in the left region; background reported as white | No specific color box is listed, but the typical sun is shown in a yellow rectangle (45 \u00d7 91 px) that the visual observation notes. | | Cloud | Central-upper area (around (449, 73)) | \"Cloud\" (high confidence) | Main area; background reported as light-gray | Described by the model as a gray cloud. | | Rain | Near the cloud (around (523, 217)) | \"Rain\" (high confidence) | Same main area; background reported as white | No explicit color box, but rain is usually indicated with blue or white drops; the observation does not specify a colored region. | | Evaporatiol (likely \"Evaporation\") | Mid-right (around (134, 248)) | \"Evaporatiol\" (high confidence) | Same main area; background reported as white | No color box is mentioned. | | Ocean | Bottom bar (around (278, 362)) | \"Ocean\" (high confidence) | Bottom bar; background reported as blue | A solid blue rectangle (0 , 640 px wide, 320 , 420 px tall) is identified and labelled \"Ocean\". | Arrows - The model caption mentions an arrow that \"is pointing to the left and is pointing towards the clouds as well.\" - No OCR or OpenCV data explicitly marks the arrow, so its exact location and shape cannot be confirmed from the reliable observations. We can only note that an arrow is present and appears to point leftward toward the cloud. Important colors - Yellow: a saturated yellow rectangle is noted at (45, 35, 91, 91); this likely corresponds to the Sun. - Light-gray: the cloud's background is described as light-gray, matching the typical gray"
+    },
+    {
+      "label": "C1_ui_settings",
+      "vlm_ms": 7528.81,
+      "total_ms": 10915.5,
+      "provider": "Groq (text+CV+Florence2)",
+      "ram_mb": 1466.1,
+      "reply": "- Visible icon: the blue rectangular element (the \"blue icon\") - Color: blue (the rectangle is identified as a saturated blue region) - Toggle state: ON , the word \"ON\" is shown in white text inside a green rectangle, which is the typical visual cue for an active/on state. - Likely function: a toggle control for the Settings feature (i.e., turning the Settings option on)."
+    },
+    {
+      "label": "D1_diag_auth",
+      "vlm_ms": 7203.56,
+      "total_ms": 11023.6,
+      "provider": "Groq (text+CV+Florence2)",
+      "ram_mb": 1480.2,
+      "reply": "Diagram components 1. User , the first box (left-most). 2. Login , the second box. 3. Verify , the third box. 4. Dashboard , the fourth box (right-most). Arrow flow (start \u2192 end) - An arrow leads from User to Login. - From Login an arrow points to Verify. - From Verify an arrow points to Dashboard. Thus the flow proceeds sequentially: User \u2192 Login \u2192 Verify \u2192 Dashboard."
+    },
+    {
+      "label": "Chart",
+      "vlm_ms": 10910.29,
+      "total_ms": 17056.9,
+      "provider": "Groq (text+CV+Florence2)",
+      "ram_mb": 1462.1,
+      "reply": "Chart description - The image is a vertical bar chart titled \"MonthlyRevenue($K)-H1\" (first half-year). - The y-axis runs from 0 to 100 K dollars, with tick marks at 20, 25, 35, 45, 50, 75 and 100. - Six bars are plotted, one for each month from January through June. - Each bar's height corresponds to the revenue value shown next to the bar: | Month | Revenue ( $ K) | Bar colour | |-------|---------------|------------| | Jan | 20 | blue | | Feb | 35 | blue | | Mar | 50 | blue | | Apr | 45 | blue | | May | 80 | green | | Jun | 95 | green | - The first four months (Jan-Apr) are shown in blue, while the last two months (May-Jun) are shown in green, indicating a rise in revenue in the later part of the period. Which month is highest? The tallest bar is the June bar, with a value of 95 K dollars, making June the month with the highest revenue in this chart."
+    }
+  ],
+  "ram_after_unload_mb": 1437.1
+}

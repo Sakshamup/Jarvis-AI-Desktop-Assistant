@@ -1,0 +1,159 @@
+{
+  "model": "microsoft/Florence-2-base-ft",
+  "license": "MIT",
+  "runtime": "PyTorch CPU (transformers trust_remote_code)",
+  "download_cache_mb": 444.29,
+  "load_time_s": 13.22,
+  "first_latency_s": 36.008,
+  "subsequent_avg_s": 24.324,
+  "avg_latency_s": 25.297,
+  "ram_before_mb": 403.0,
+  "ram_after_load_mb": 1331.9,
+  "peak_ram_mb": 1381.3,
+  "ram_after_cleanup_mb": 1145.3,
+  "sys_before": {
+    "used_gb": 4.99,
+    "available_gb": 2.74,
+    "percent": 64.6
+  },
+  "sys_after_load": {
+    "used_gb": 5.77,
+    "available_gb": 1.96,
+    "percent": 74.6
+  },
+  "cpu_percent": 367.0,
+  "results": [
+    {
+      "id": "A1_desk_scene",
+      "category": "A_Photographs",
+      "question": "Describe what objects are visible, their colors, and where each object is located.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "A red coffee mug on the left, a silver/blue-screen laptop in the center, and a green potted plant on the right on a brown wooden desk.",
+      "answer": "A cartoon image of a laptop and a mug. The laptop is open and the screen is blue. The mug is red and the mug is brown. There is a potted plant next to the laptop. The pot is brown and the plant is green. The table is brown in color. The background is white. The image is colored.",
+      "latency_s": 36.008,
+      "ram_mb": 1378.3,
+      "error": null
+    },
+    {
+      "id": "A2_fruit_table",
+      "category": "A_Photographs",
+      "question": "Identify the objects on the table, their colors, and their left-to-right order.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "Left to right: a yellow banana on the left, a red apple in the center, and a blue bowl on the right.",
+      "answer": "A simple cartoon image of a fruit and a bowl. The fruit is red and green. The bowl is blue. The banana is yellow. The background is light blue.",
+      "latency_s": 20.507,
+      "ram_mb": 1381.3,
+      "error": null
+    },
+    {
+      "id": "A3_living_room",
+      "category": "A_Photographs",
+      "question": "Describe the main objects, their colors, and their spatial relationship.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "A blue sofa in the center, a yellow lamp on a brown side table to the left, and a black cat on the floor to the right.",
+      "answer": "A cartoon image of a blue couch. Next to the couch is a brown lamp with a yellow lampshade. Next Next to that is a black cat with yellow eyes. The couch is on a gray surface.",
+      "latency_s": 14.849,
+      "ram_mb": 1315.9,
+      "error": null
+    },
+    {
+      "id": "B1_water_cycle",
+      "category": "B_Illustrations",
+      "question": "Explain this illustration, including the sun, ocean, cloud, arrows, and important colors.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "A water cycle illustration: yellow sun at top-left, blue ocean at bottom, upward evaporation arrows to a gray cloud at top-right, and blue rain falling.",
+      "answer": "A diagram shows the weather and the cloud. The cloud is gray. The sun is on the left. The clouds are on the right. The diagram is in blue. The sky is blue. There are clouds in blue dots. The ocean is below the clouds. The Sun is on top of the diagram. The arrow is pointing to the left and is pointing towards the clouds as well.",
+      "latency_s": 18.795,
+      "ram_mb": 1331.4,
+      "error": null
+    },
+    {
+      "id": "B2_bar_infographic",
+      "category": "B_Illustrations",
+      "question": "Explain the chart trend, which quarter is highest, which is lowest, and the bar colors.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "Upward trend from Q1 (25, blue) to Q2 (50, blue) to Q3 (75, green) to Q4 (100, green). Q4 is highest, Q1 is lowest.",
+      "answer": "A bar graph is titled \"Quarterly Users (K)\". The bars are green and blue. The bars have numbers on them. The numbers are black. The bar is divided into four sections. The first section is blue. There are five bars in the bar. The second bar is green. The third bar is blue and the fourth bar is red.",
+      "latency_s": 37.252,
+      "ram_mb": 1289.4,
+      "error": null
+    },
+    {
+      "id": "B3_traffic_light",
+      "category": "B_Illustrations",
+      "question": "Describe this illustration, which light is active, its color, and what it means.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "A black traffic light with the top red light illuminated (middle and bottom lights gray/off), with the word STOP.",
+      "answer": "A picture of a traffic light. The traffic light is black. There is a red circle in the middle of the traffic light that is red. There are three circles under the red circle. There's a word below the traffic lights that says STOP on the bottom of the picture. The background is white. The picture is a simple design.",
+      "latency_s": 34.416,
+      "ram_mb": 1255.2,
+      "error": null
+    },
+    {
+      "id": "C1_ui_settings",
+      "category": "C_Icons_UI",
+      "question": "Identify the visible icon, its color, the toggle state, and its likely function.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "A blue gear/cog icon next to 'Settings' and a green toggle switch set to ON.",
+      "answer": "A white square with a blue icon on it that says Settings. Next to the blue icon is a green icon that says ON. The background is white.",
+      "latency_s": 19.132,
+      "ram_mb": 1262.4,
+      "error": null
+    },
+    {
+      "id": "C2_ui_delete",
+      "category": "C_Icons_UI",
+      "question": "Identify the buttons, the icon, their colors, and their likely functions.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "A red Delete button with a white trash can icon on the left, and a gray Cancel button on the right.",
+      "answer": "A screen shot of a red button that says delete. Next to the red button is a gray button that has cancel on it. The background of the screen is dark.",
+      "latency_s": 20.589,
+      "ram_mb": 1264.5,
+      "error": null
+    },
+    {
+      "id": "C3_ui_browser_bar",
+      "category": "C_Icons_UI",
+      "question": "Identify the two icons in this UI bar, their colors, and their likely functions.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "A green padlock icon on the left (secure HTTPS) and a blue magnifying glass icon on the right (search) around https://example.com.",
+      "answer": "A white rectangular box with a green lock on it. There is a blue magnifying glass on the right side of the box. There are words on the box that sayhttps://example.com.",
+      "latency_s": 22.894,
+      "ram_mb": 1247.3,
+      "error": null
+    },
+    {
+      "id": "D1_diag_auth",
+      "category": "D_Diagrams",
+      "question": "List the diagram components and explain the arrow flow from start to end.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "Left-to-right flowchart: User -> Login -> Verify -> Dashboard.",
+      "answer": "A diagram shows the user login flowchart. It is a diagram that shows the flow of user login. It has four boxes, each box contains a user name.    The first box says user.  The second box says Login.  One box says Verify.  This box is connected to the Dashboard.  It is blue in color.",
+      "latency_s": 37.47,
+      "ram_mb": 1247.2,
+      "error": null
+    },
+    {
+      "id": "D2_diag_arch",
+      "category": "D_Diagrams",
+      "question": "Explain the architecture diagram, its boxes, colors, and arrow directions.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "Browser (blue) -> FastAPI (green) -> Database (yellow/orange).",
+      "answer": "A diagram is showing the web app architecture. The diagram is blue and green. The middle diagram is green. There is a blue box that says browser. The right box is yellow. The yellow box says Database. The background is white. The text above the diagram is black. The arrows are black.",
+      "latency_s": 24.286,
+      "ram_mb": 1248.2,
+      "error": null
+    },
+    {
+      "id": "D3_diag_branch",
+      "category": "D_Diagrams",
+      "question": "Explain the decision flow in this diagram, including Yes and No branches and colors.",
+      "prompt_used": "<MORE_DETAILED_CAPTION>",
+      "ground_truth": "Start -> Valid?. If Yes -> Save (green). If No -> Error (red).",
+      "answer": "A diagram is showing a box that says \"Valid?\" in the middle. The box is blue and has a white box on it. The blue box has a blue box that has the word \"Start\" on it and a black box that is black. There are four boxes that are green, yellow, and red. The boxes are connected to each other. The green box has the words \"save\" on the bottom.",
+      "latency_s": 17.369,
+      "ram_mb": 1265.5,
+      "error": null
+    }
+  ]
+}

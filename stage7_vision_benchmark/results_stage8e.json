@@ -1,0 +1,22 @@
+{
+  "ram_start_mb": 515.3,
+  "tests": {
+    "1_groq_normal": "PASSED",
+    "2_groq_timeout": "PASSED",
+    "3_groq_429_retry_after": "PASSED",
+    "4_groq_network_failure": "PASSED",
+    "5_groq_invalid_response": "PASSED",
+    "6_qwen_fallback": "PASSED",
+    "7_qwen_init_failure": "PASSED",
+    "8_both_providers_unavailable": "PASSED",
+    "9_concurrent_requests": "PASSED",
+    "10_11_repeated_stability_reuse": "PASSED (delta=-0.1MB)",
+    "12_empty_speech_input": "PASSED",
+    "13_stt_failure_graceful": "PASSED",
+    "14_tts_failure_graceful": "PASSED",
+    "15_16_interruption_and_wake_states": "PASSED",
+    "17_18_screen_and_followup_regression": "PASSED",
+    "19_20_context_and_permission_regression": "PASSED"
+  },
+  "ram_end_mb": 576.0
+}

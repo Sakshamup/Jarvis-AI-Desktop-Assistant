@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jarvis: browser speech test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background:#05070d; color:#cfe8ff; max-width:560px; margin:40px auto; padding:0 16px; }
+    button { padding:14px 22px; font-size:16px; border:none; border-radius:10px; background:#1478d4; color:#fff; cursor:pointer; }
+    button.rec { background:#12b05a; }
+    #heard, #reply, #log { margin-top:16px; padding:12px; border:1px solid #1c3558; border-radius:10px; background:#0a1424; min-height:24px; }
+    #log { font-size:13px; opacity:.8; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <h2>Browser speech test</h2>
+  <p>Tap the button, speak, and pause. It sends once, when you stop talking.</p>
+  <button id="btn">🎤 Tap and speak</button>
+  <div id="heard">Heard: -</div>
+  <div id="reply">Jarvis: -</div>
+  <div id="log"></div>
+
+<script>
+const btn = document.getElementById("btn");
+const heardEl = document.getElementById("heard");
+const replyEl = document.getElementById("reply");
+const logEl = document.getElementById("log");
+
+let busy = false;
+let finalText = "";
+
+function log(s) { logEl.textContent += s + "\n"; }
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) {
+  heardEl.textContent = "This browser has no speech recognition. Use Chrome or Edge.";
+  btn.disabled = true;
+} else {
+  const rec = new SR();
+  rec.lang = "en-US";           // try "en-IN" if you like
+  rec.continuous = false;
+  rec.interimResults = true;    // live preview only
+
+  rec.onstart = () => { finalText = ""; btn.classList.add("rec"); btn.textContent = "🎙 Listening..."; };
+
+  rec.onresult = (e) => {
+    let t = "";
+    for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+    finalText = t.trim();
+    heardEl.textContent = "Heard: " + finalText;
+  };
+
+  rec.onerror = (e) => log("Mic error: " + e.error);
+
+  rec.onend = async () => {
+    btn.classList.remove("rec");
+    btn.textContent = "🎤 Tap and speak";
+    const text = finalText;
+    finalText = "";
+    if (!text || busy) return;
+
+    busy = true;
+    replyEl.textContent = "Jarvis: thinking...";
+    const t0 = performance.now();
+    try {
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text }),
+      });
+      if (!res.ok) throw new Error("Server error " + res.status);
+      const data = await res.json();
+      replyEl.textContent = "Jarvis: " + data.reply;
+      log(`"${text}"  ->  ${data.reply}  (${((performance.now() - t0) / 1000).toFixed(1)}s)`);
+    } catch (err) {
+      replyEl.textContent = "Jarvis: error, " + err.message;
+    } finally {
+      busy = false;
+    }
+  };
+
+  btn.addEventListener("click", () => {
+    if (busy) return;
+    try { rec.start(); } catch (e) { rec.stop(); }
+  });
+}
+</script>
+</body>
+</html>

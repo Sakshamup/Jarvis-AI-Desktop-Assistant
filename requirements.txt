@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+langchain
+langchain-openai
+langchain-core
+python-dotenv
+selenium
+playwright
+faster-whisper
+python-multipart
+edge-tts
+yt-dlp
+mcp
+langchain-mcp-adapters
+pillow
+scikit-learn
+openai

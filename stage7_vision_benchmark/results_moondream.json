@@ -1,0 +1,28 @@
+{
+  "model": "Moondream 2 0.5B INT4 (moondream SDK 2.6.1 / kestrel 0.9.1)",
+  "license": "Apache 2.0 (for 0.5B/2B)",
+  "runtime": "moondream + kestrel (requires CUDA / no official 0.5B INT4 ONNX on HF)",
+  "download_cache_mb": 0.0,
+  "load_time_s": null,
+  "first_latency_s": null,
+  "subsequent_avg_s": null,
+  "avg_latency_s": null,
+  "ram_before_mb": 197.7,
+  "ram_after_load_mb": null,
+  "peak_ram_mb": 208.1,
+  "ram_after_cleanup_mb": 208.1,
+  "sys_before": {
+    "used_gb": 4.74,
+    "available_gb": 3.0,
+    "percent": 61.2
+  },
+  "sys_after_load": {
+    "used_gb": 4.75,
+    "available_gb": 2.99,
+    "percent": 61.4
+  },
+  "cpu_percent": 0.0,
+  "cuda_available": false,
+  "init_error": "ValueError: Unknown model 'moondream-0.5b'. Known models: Qwen/Qwen3-ASR-0.6B, Qwen/Qwen3-ASR-1.7B, Qwen/Qwen3-ForcedAligner-0.6B-hf, Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice, Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice, Qwen/Qwen3.5-0.8B, Qwen/Qwen3.5-0.8B-Base, Qwen/Qwen3.5-27B, Qwen/Qwen3.5-27B-FP8, Qwen/Qwen3.5-2B, Qwen/Qwen3.5-2B-Base, Qwen/Qwen3.5-35B-A3B, Qwen/Qwen3.5-35B-A3B-Base, Qwen/Qwen3.5-4B, Qwen/Qwen3.5-4B-Base, Qwen/Qwen3.5-9B, Qwen/Qwen3.5-9B-Base, Qwen/Qwen3.6-27B, Qwen/Qwen3.6-27B-FP8, Qwen/Qwen3.6-35B-A3B, Qwen/Qwen3.6-35B-A3B-FP8, Qwen/Qwen3.8-27B, Qwen/Qwen3.8-27B-FP8, google/gemma-4-26B-A4B, google/gemma-4-26B-A4B-it, google/gemma-4-31B, google/gemma-4-31B-it, google/gemma-4-E2B, google/gemma-4-E2B-it, google/gemma-4-E4B, google/gemma-4-E4B-it, hexgrad/Kokoro-82M, moondream/parakeet-redux, moondream/parakeet-ultra, moondream2, moondream3-preview, moondream3.1-9B-A2B, nvidia/parakeet-tdt-0.6b-v3, openai/whisper-large-v3-turbo",
+  "results": []
+}

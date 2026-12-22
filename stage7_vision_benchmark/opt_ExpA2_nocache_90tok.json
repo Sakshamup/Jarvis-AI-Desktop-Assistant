@@ -1,0 +1,171 @@
+{
+  "name": "ExpA2_nocache_90tok",
+  "config": {
+    "name": "ExpA2_nocache_90tok",
+    "use_kv_cache": false,
+    "max_new_tokens": 90,
+    "threads": 4
+  },
+  "load_time_s": 9.7,
+  "first_latency_s": 31.041,
+  "subsequent_avg_s": 20.769,
+  "avg_latency_s": 21.625,
+  "ram_before_mb": 402.9,
+  "ram_after_load_mb": 1332.7,
+  "peak_ram_mb": 1333.6,
+  "ram_after_cleanup_mb": 1200.9,
+  "sys_before": {
+    "used_gb": 5.5,
+    "available_gb": 2.23,
+    "percent": 71.2
+  },
+  "sys_after_load": {
+    "used_gb": 6.54,
+    "available_gb": 1.19,
+    "percent": 84.6
+  },
+  "cpu_percent": 369.1,
+  "cat_scores": {
+    "A_Photographs": 3.67,
+    "B_Illustrations": 3.67,
+    "C_Icons_UI": 3.67,
+    "D_Diagrams": 4.67
+  },
+  "overall_score": 3.92,
+  "hallucinations": 0,
+  "failures": 0,
+  "results": [
+    {
+      "id": "A1_desk_scene",
+      "category": "A_Photographs",
+      "latency_s": 31.041,
+      "ram_mb": 1333.6,
+      "score": 3,
+      "hallucination": 0,
+      "note": "matched 5/10 key facts",
+      "answer": "A cartoon image of a laptop and a mug. The laptop is open and the screen is blue. The mug is red and the mug is brown. There is a potted plant next to the laptop. The pot is brown and the plant is green. The table is brown in color. The background is white. The image is colored.",
+      "error": null
+    },
+    {
+      "id": "A2_fruit_table",
+      "category": "A_Photographs",
+      "latency_s": 18.254,
+      "ram_mb": 1295.5,
+      "score": 4,
+      "hallucination": 0,
+      "note": "matched 5/8 key facts",
+      "answer": "A simple cartoon image of a fruit and a bowl. The fruit is red and green. The bowl is blue. The banana is yellow. The background is light blue.",
+      "error": null
+    },
+    {
+      "id": "A3_living_room",
+      "category": "A_Photographs",
+      "latency_s": 15.485,
+      "ram_mb": 1269.8,
+      "score": 4,
+      "hallucination": 0,
+      "note": "matched 6/9 key facts",
+      "answer": "A cartoon image of a blue couch. Next to the couch is a brown lamp with a yellow lampshade. Next Next to that is a black cat with yellow eyes. The couch is on a gray surface.",
+      "error": null
+    },
+    {
+      "id": "B1_water_cycle",
+      "category": "B_Illustrations",
+      "latency_s": 18.011,
+      "ram_mb": 1285.2,
+      "score": 4,
+      "hallucination": 0,
+      "note": "matched 5/9 key facts",
+      "answer": "A diagram shows the weather and the cloud. The cloud is gray. The sun is on the left. The clouds are on the right. The diagram is in blue. The sky is blue. There are clouds in blue dots. The ocean is below the clouds. The Sun is on top of the diagram. The arrow is pointing to the left and is pointing towards the clouds as well.",
+      "error": null
+    },
+    {
+      "id": "B2_bar_infographic",
+      "category": "B_Illustrations",
+      "latency_s": 21.866,
+      "ram_mb": 1293.0,
+      "score": 2,
+      "hallucination": 0,
+      "note": "matched 2/9 key facts",
+      "answer": "A bar graph is titled \"Quarterly Users (K)\". The bars are green and blue. The bars have numbers on them. The numbers are black. The bar is divided into four sections. The first section is blue. There are five bars in the bar. The second bar is green. The third bar is blue and the fourth bar is red.",
+      "error": null
+    },
+    {
+      "id": "B3_traffic_light",
+      "category": "B_Illustrations",
+      "latency_s": 34.911,
+      "ram_mb": 1258.8,
+      "score": 5,
+      "hallucination": 0,
+      "note": "matched 4/4 key facts",
+      "answer": "A picture of a traffic light. The traffic light is black. There is a red circle in the middle of the traffic light that is red. There are three circles under the red circle. There's a word below the traffic lights that says STOP on the bottom of the picture. The background is white. The picture is a simple design.",
+      "error": null
+    },
+    {
+      "id": "C1_ui_settings",
+      "category": "C_Icons_UI",
+      "latency_s": 19.739,
+      "ram_mb": 1251.2,
+      "score": 3,
+      "hallucination": 0,
+      "note": "matched 4/8 key facts",
+      "answer": "A white square with a blue icon on it that says Settings. Next to the blue icon is a green icon that says ON. The background is white.",
+      "error": null
+    },
+    {
+      "id": "C2_ui_delete",
+      "category": "C_Icons_UI",
+      "latency_s": 14.041,
+      "ram_mb": 1265.5,
+      "score": 4,
+      "hallucination": 0,
+      "note": "matched 4/7 key facts",
+      "answer": "A screen shot of a red button that says delete. Next to the red button is a gray button that has cancel on it. The background of the screen is dark.",
+      "error": null
+    },
+    {
+      "id": "C3_ui_browser_bar",
+      "category": "C_Icons_UI",
+      "latency_s": 23.337,
+      "ram_mb": 1247.8,
+      "score": 4,
+      "hallucination": 0,
+      "note": "matched 5/7 key facts",
+      "answer": "A white rectangular box with a green lock on it. There is a blue magnifying glass on the right side of the box. There are words on the box that sayhttps://example.com.",
+      "error": null
+    },
+    {
+      "id": "D1_diag_auth",
+      "category": "D_Diagrams",
+      "latency_s": 31.469,
+      "ram_mb": 1248.6,
+      "score": 5,
+      "hallucination": 0,
+      "note": "matched 4/4 key facts",
+      "answer": "A diagram shows the user login flowchart. It is a diagram that shows the flow of user login. It has four boxes, each box contains a user name.    The first box says user.  The second box says Login.  One box says Verify.  This box is connected to the Dashboard.  It is blue in color.",
+      "error": null
+    },
+    {
+      "id": "D2_diag_arch",
+      "category": "D_Diagrams",
+      "latency_s": 14.598,
+      "ram_mb": 1272.6,
+      "score": 5,
+      "hallucination": 0,
+      "note": "matched 4/5 key facts",
+      "answer": "A diagram is showing the web app architecture. The diagram is blue and green. The middle diagram is green. There is a blue box that says browser. The right box is yellow. The yellow box says Database. The background is white. The text above the diagram is black. The arrows are black.",
+      "error": null
+    },
+    {
+      "id": "D3_diag_branch",
+      "category": "D_Diagrams",
+      "latency_s": 16.752,
+      "ram_mb": 1265.6,
+      "score": 4,
+      "hallucination": 0,
+      "note": "matched 5/8 key facts",
+      "answer": "A diagram is showing a box that says \"Valid?\" in the middle. The box is blue and has a white box on it. The blue box has a blue box that has the word \"Start\" on it and a black box that is black. There are four boxes that are green, yellow, and red. The boxes are connected to each other. The green box has the words \"save\" on the bottom.",
+      "error": null
+    }
+  ]
+}

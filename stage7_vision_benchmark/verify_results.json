@@ -1,0 +1,378 @@
+{
+  "env": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "onnxruntime": "1.32.0",
+    "ort_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "pillow": "12.3.0",
+    "numpy": "2.5.5",
+    "system_ram_total_gb": 7.73,
+    "system_ram_available_gb": 3.02,
+    "optional_pkgs": {
+      "einops": "0.8.2",
+      "timm": "1.0.32",
+      "moondream": "2.6.1",
+      "onnxruntime_genai": null
+    }
+  },
+  "repos": {
+    "florence2": {
+      "repo_id": "microsoft/Florence-2-base-ft",
+      "license": "mit",
+      "tags": [
+        "transformers",
+        "pytorch",
+        "safetensors",
+        "florence2",
+        "image-text-to-text",
+        "vision",
+        "custom_code",
+        "arxiv:2311.06242",
+        "license:mit",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size_mb": 0.0
+        },
+        {
+          "name": "CODE_OF_CONDUCT.md",
+          "size_mb": 0.0
+        },
+        {
+          "name": "LICENSE",
+          "size_mb": 0.0
+        },
+        {
+          "name": "README.md",
+          "size_mb": 0.01
+        },
+        {
+          "name": "SECURITY.md",
+          "size_mb": 0.0
+        },
+        {
+          "name": "SUPPORT.md",
+          "size_mb": 0.0
+        },
+        {
+          "name": "config.json",
+          "size_mb": 0.0
+        },
+        {
+          "name": "configuration_florence2.py",
+          "size_mb": 0.01
+        },
+        {
+          "name": "model.safetensors",
+          "size_mb": 441.76
+        },
+        {
+          "name": "modeling_florence2.py",
+          "size_mb": 0.12
+        },
+        {
+          "name": "preprocessor_config.json",
+          "size_mb": 0.0
+        },
+        {
+          "name": "processing_florence2.py",
+          "size_mb": 0.04
+        },
+        {
+          "name": "pytorch_model.bin",
+          "size_mb": 442.91
+        },
+        {
+          "name": "tokenizer.json",
+          "size_mb": 1.29
+        },
+        {
+          "name": "tokenizer_config.json",
+          "size_mb": 0.0
+        },
+        {
+          "name": "vocab.json",
+          "size_mb": 1.05
+        }
+      ],
+      "error": null
+    },
+    "smolvlm_500m": {
+      "repo_id": "HuggingFaceTB/SmolVLM-500M-Instruct",
+      "license": "apache-2.0",
+      "tags": [
+        "transformers",
+        "onnx",
+        "safetensors",
+        "idefics3",
+        "image-text-to-text",
+        "conversational",
+        "en",
+        "dataset:HuggingFaceM4/the_cauldron",
+        "dataset:HuggingFaceM4/Docmatix",
+        "arxiv:2504.05299",
+        "base_model:HuggingFaceTB/SmolLM2-360M-Instruct",
+        "base_model:quantized:HuggingFaceTB/SmolLM2-360M-Instruct",
+        "license:apache-2.0",
+        "endpoints_compatible",
+        "region:us"
+      ],
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size_mb": 0.0
+        },
+        {
+          "name": "README.md",
+          "size_mb": 0.01
+        },
+        {
+          "name": "added_tokens.json",
+          "size_mb": 0.0
+        },
+        {
+          "name": "chat_template.json",
+          "size_mb": 0.0
+        },
+        {
+          "name": "config.json",
+          "size_mb": 0.01
+        },
+        {
+          "name": "generation_config.json",
+          "size_mb": 0.0
+        },
+        {
+          "name": "merges.txt",
+          "size_mb": 0.44
+        },
+        {
+          "name": "model.safetensors",
+          "size_mb": 968.0
+        },
+        {
+          "name": "onnx/decoder_model_merged.onnx",
+          "size_mb": 1383.23
+        },
+        {
+          "name": "onnx/decoder_model_merged_bnb4.onnx",
+          "size_mb": 196.94
+        },
+        {
+          "name": "onnx/decoder_model_merged_fp16.onnx",
+          "size_mb": 691.88
+        },
+        {
+          "name": "onnx/decoder_model_merged_int8.onnx",
+          "size_mb": 348.13
+        },
+        {
+          "name": "onnx/decoder_model_merged_q4.onnx",
+          "size_mb": 218.51
+        },
+        {
+          "name": "onnx/decoder_model_merged_q4f16.onnx",
+          "size_mb": 195.82
+        },
+        {
+          "name": "onnx/decoder_model_merged_quantized.onnx",
+          "size_mb": 348.13
+        },
+        {
+          "name": "onnx/decoder_model_merged_uint8.onnx",
+          "size_mb": 348.13
+        },
+        {
+          "name": "onnx/embed_tokens.onnx",
+          "size_mb": 180.47
+        },
+        {
+          "name": "onnx/embed_tokens_bnb4.onnx",
+          "size_mb": 180.47
+        },
+        {
+          "name": "onnx/embed_tokens_fp16.onnx",
+          "size_mb": 90.23
+        },
+        {
+          "name": "onnx/embed_tokens_int8.onnx",
+          "size_mb": 45.12
+        },
+        {
+          "name": "onnx/embed_tokens_q4.onnx",
+          "size_mb": 180.47
+        },
+        {
+          "name": "onnx/embed_tokens_q4f16.onnx",
+          "size_mb": 90.23
+        },
+        {
+          "name": "onnx/embed_tokens_quantized.onnx",
+          "size_mb": 45.12
+        },
+        {
+          "name": "onnx/embed_tokens_uint8.onnx",
+          "size_mb": 45.12
+        },
+        {
+          "name": "onnx/vision_encoder.onnx",
+          "size_mb": 374.98
+        },
+        {
+          "name": "onnx/vision_encoder_bnb4.onnx",
+          "size_mb": 57.88
+        },
+        {
+          "name": "onnx/vision_encoder_fp16.onnx",
+          "size_mb": 187.62
+        },
+        {
+          "name": "onnx/vision_encoder_int8.onnx",
+          "size_mb": 94.38
+        },
+        {
+          "name": "onnx/vision_encoder_q4.onnx",
+          "size_mb": 63.64
+        },
+        {
+          "name": "onnx/vision_encoder_q4f16.onnx",
+          "size_mb": 55.02
+        },
+        {
+          "name": "onnx/vision_encoder_quantized.onnx",
+          "size_mb": 94.38
+        },
+        {
+          "name": "onnx/vision_encoder_uint8.onnx",
+          "size_mb": 94.38
+        },
+        {
+          "name": "preprocessor_config.json",
+          "size_mb": 0.0
+        },
+        {
+          "name": "processor_config.json",
+          "size_mb": 0.0
+        },
+        {
+          "name": "special_tokens_map.json",
+          "size_mb": 0.0
+        },
+        {
+          "name": "tokenizer.json",
+          "size_mb": 3.38
+        },
+        {
+          "name": "tokenizer_config.json",
+          "size_mb": 0.03
+        },
+        {
+          "name": "vocab.json",
+          "size_mb": 0.76
+        }
+      ],
+      "error": null
+    },
+    "moondream_05b_search": [
+      {
+        "id": "vikhyatk/moondream2",
+        "likes": 1444,
+        "downloads": 1759878
+      },
+      {
+        "id": "vikhyatk/moondream0",
+        "likes": 11,
+        "downloads": 0
+      },
+      {
+        "id": "vikhyatk/moondream1",
+        "likes": 487,
+        "downloads": 11411
+      },
+      {
+        "id": "vikhyatk/moondream-next",
+        "likes": 49,
+        "downloads": 0
+      }
+    ],
+    "moondream_org_search": [
+      {
+        "id": "moondream/parakeet-ultra",
+        "likes": 202,
+        "downloads": 16622
+      },
+      {
+        "id": "moondream/parakeet-redux",
+        "likes": 345,
+        "downloads": 11008
+      },
+      {
+        "id": "moondream/moondream2-gguf",
+        "likes": 46,
+        "downloads": 6501
+      },
+      {
+        "id": "moondream/ft-detect-skus-coreml",
+        "likes": 1,
+        "downloads": 18
+      },
+      {
+        "id": "moondream/moondream-next",
+        "likes": 1,
+        "downloads": 98
+      },
+      {
+        "id": "moondream/moondream-2b-2025-04-14",
+        "likes": 10,
+        "downloads": 109
+      },
+      {
+        "id": "moondream/starmie-v1",
+        "likes": 4,
+        "downloads": 0
+      },
+      {
+        "id": "moondream/moondream-2b-2025-04-14-4bit",
+        "likes": 69,
+        "downloads": 3303
+      },
+      {
+        "id": "moondream/moondream3-preview",
+        "likes": 698,
+        "downloads": 27860
+      },
+      {
+        "id": "moondream/SegHeadRefiner",
+        "likes": 4,
+        "downloads": 0
+      },
+      {
+        "id": "moondream/md3p-int4",
+        "likes": 9,
+        "downloads": 117
+      },
+      {
+        "id": "moondream/tracking",
+        "likes": 1,
+        "downloads": 0
+      },
+      {
+        "id": "moondream/moondream3.1-9B-A2B",
+        "likes": 107,
+        "downloads": 9810
+      },
+      {
+        "id": "moondream/clef-lora",
+        "likes": 0,
+        "downloads": 34
+      }
+    ]
+  }
+}

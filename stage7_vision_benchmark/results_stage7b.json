@@ -1,0 +1,14 @@
+{
+  "ram_start_mb": 514.8,
+  "tests": {
+    "A_conversation_context": "PASSED",
+    "B_screen_context_followups_no_recapture": "PASSED (3 live follow-ups)",
+    "B_screen_context_expiry": "PASSED",
+    "B_screen_context_clear": "PASSED",
+    "C_ambiguous_clarification": "PASSED",
+    "D_permission_and_tokens": "PASSED",
+    "E_security_and_privacy": "PASSED",
+    "F_groq_to_local_fallback": "PASSED"
+  },
+  "ram_end_mb": 597.5
+}

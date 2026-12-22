@@ -1,0 +1,29 @@
+{
+  "ram_start_mb": 515.0,
+  "tests": {
+    "1_clear_ocr": "PASSED",
+    "2_blurry_ocr": "PASSED",
+    "3_uncertain_florence2": "PASSED",
+    "4_conflicting_sources": "PASSED",
+    "5_chart_missing_values": "PASSED",
+    "6_diagram_ambiguous_connections": "PASSED",
+    "7_code_unreadable_line": "PASSED",
+    "8_stage7b_followup": "PASSED",
+    "9_expired_context": "PASSED",
+    "10_groq_to_qwen_fallback": "PASSED",
+    "11_prompt_injection_safe": "PASSED",
+    "12_unrelated_normal_chat": "PASSED",
+    "13_permission_and_tokens": "PASSED",
+    "14_zero_disk_images": "PASSED"
+  },
+  "examples": {
+    "1_clear_ocr": "The screen shows the error message: \"SyntaxError: invalid syntax on line 12.\"",
+    "2_blurry_ocr": "Heading: \"Project Dashboard\" (clearly visible). Small line below: The text at (20, 150) is blurry and OCR confidence is low. It reads something like \"x?y3\", but the characters are not certain. If you can, please confirm the exact wording of that line.",
+    "3_uncertain_florence2": "Observed facts - The OCR scan of the screen did not detect any readable text. - The only visual description available is a model-generated caption that says the image is \"a blurry photo of an animal that looks like a dog or a wolf on grass.\" This caption is not verified against the actual screen content. Inference - Because the image is blurry and no clear visual details (such as size, coat color, ear shape, facial features, or other breed-specific markers) are observable, it is not possible to identify the exact breed of the dog (or determine whether the animal is a dog at all). Answer The exact breed of the dog cannot be determined from the current screen information. If you can provide a clearer view of the animal or any readable text that might label the breed, I can try again.",
+    "4_conflicting_sources": "Observed fact (OCR, clear): The button's label is the word \"Cancel.\" The Florence-2 model notes a green button labeled \"Submit,\" but the clear OCR reading directly shows the text \"Cancel.\" Since clear OCR takes precedence for exact text, the button says Cancel.",
+    "5_chart_missing_values": "Observed facts - The OCR layer clearly reads the month labels: - \"Jan\" at (100,350) , clear - \"Feb\" at (200,350) , clear - \"Mar\" at (300,350) , clear - The chart is a vertical bar chart with three bars aligned under those month labels. - No numeric value labels are readable on the bars; the OCR report notes that the three bars \"lack readable numeric value labels.\" Inference / uncertainty - The OpenCV heuristic estimates the relative heights of the bars (Jan \u2248 50 % of the chart height, Feb \u2248 100 %, Mar \u2248 75 %) and gives colors, but it does not provide exact numeric values. Answer The exact numerical values for Jan, Feb, and Mar are not visible on the screen; the chart does not display readable number labels for any of the three months. Consequently, I cannot provide precise numbers for those categories. If you can zoom in or provide a clearer view of the value labels, I could try to read them again.",
+    "6_diagram_ambiguous_connections": "Observed facts - The diagram contains three labeled boxes: 1. \"Start\" (blue) 2. \"Process\" (green) 3. \"End\" (gray) - The visual analysis detected only one directed connector: an arrow from Start to Process. - No clear connector was detected between Process and End. The note mentions that \"some arrows may be unclear,\" indicating that any additional arrows are not confidently visible. Inference Given the current visual evidence, there is no observable arrow or line linking the Process box to the End box. If such a connection exists, it is either missing from the image or too faint/obscured for reliable detection. Answer to the question Based on what can be seen, the Process box does not have a clearly visible connection to the End box. If you need to know whether a connection is intended, you may need to clarify or provide a clearer view of that part of the diagram.",
+    "7_code_unreadable_line": "Observed fact: - The first line of the code is clearly visible as def total(items):. Unclear observation: - The second line is captured as r3t??? with a low-confidence OCR tag, meaning the characters are blurry or otherwise unreadable. Because the OCR confidence is low, I cannot reliably determine the exact text of that line. Answer: I cannot say what line 2 of total() computes, since the text of that line is not clear from the screen capture. Could you provide a clearer view of the second line or type it out manually?"
+  },
+  "ram_end_mb": 540.2
+}

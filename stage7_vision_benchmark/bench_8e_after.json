@@ -1,0 +1,23 @@
+{
+  "tag": "after",
+  "ram_start_mb": 516.2,
+  "groq_latencies_ms": [],
+  "groq_avg_ms": null,
+  "tts_ms": 1219.8,
+  "tts_bytes": 14400,
+  "stt_silent_ms": 24.5,
+  "stt_silent_res": {
+    "text": "",
+    "uncertain": false
+  },
+  "ram_after_stt_mb": 539.1,
+  "screen_ocr_cv_total_ms": 77866.5,
+  "screen_ocr_ms": 2767.94,
+  "screen_cv_ms": 49.19,
+  "ram_after_screen_mb": 3093.8,
+  "chat_10x_deterministic_ms": 223.6,
+  "qwen_load_ms": 0.0,
+  "qwen_infer_ms": 6223.5,
+  "qwen_sample": "Hello! How can I assist you today?",
+  "ram_peak_mb": 3104.7
+}

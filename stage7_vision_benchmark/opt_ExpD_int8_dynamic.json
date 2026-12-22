@@ -1,0 +1,172 @@
+{
+  "name": "ExpD_int8_dynamic",
+  "config": {
+    "name": "ExpD_int8_dynamic",
+    "use_kv_cache": true,
+    "max_new_tokens": 90,
+    "threads": 4,
+    "quantize_int8": true
+  },
+  "load_time_s": 12.84,
+  "first_latency_s": 4.566,
+  "subsequent_avg_s": 3.704,
+  "avg_latency_s": 3.776,
+  "ram_before_mb": 403.5,
+  "ram_after_load_mb": 1733.7,
+  "peak_ram_mb": 1733.7,
+  "ram_after_cleanup_mb": 1051.7,
+  "sys_before": {
+    "used_gb": 4.7,
+    "available_gb": 3.04,
+    "percent": 60.7
+  },
+  "sys_after_load": {
+    "used_gb": 6.76,
+    "available_gb": 0.98,
+    "percent": 87.4
+  },
+  "cpu_percent": 334.2,
+  "cat_scores": {
+    "A_Photographs": 3.33,
+    "B_Illustrations": 3.67,
+    "C_Icons_UI": 3.67,
+    "D_Diagrams": 3.0
+  },
+  "overall_score": 3.42,
+  "hallucinations": 2,
+  "failures": 0,
+  "results": [
+    {
+      "id": "A1_desk_scene",
+      "category": "A_Photographs",
+      "latency_s": 4.566,
+      "ram_mb": 1646.3,
+      "score": 3,
+      "hallucination": 0,
+      "note": "matched 5/10 key facts",
+      "answer": "A cartoon image of a laptop and a potted plant. The laptop is open and the screen is blue. The potted plant is on a brown pot. The pot is brown. The mug is red. The mug has a handle on it. The table is brown. The wall behind the table is white. The table is brown. The potted plant is green.",
+      "error": null
+    },
+    {
+      "id": "A2_fruit_table",
+      "category": "A_Photographs",
+      "latency_s": 3.645,
+      "ram_mb": 1211.1,
+      "score": 3,
+      "hallucination": 0,
+      "note": "matched 4/8 key facts",
+      "answer": "A drawing of a fruit and a bowl. The fruit is red and green. The bowl is blue. The bowl is yellow. The background is white. The drawing is done in a simple simple color.",
+      "error": null
+    },
+    {
+      "id": "A3_living_room",
+      "category": "A_Photographs",
+      "latency_s": 4.197,
+      "ram_mb": 1208.2,
+      "score": 4,
+      "hallucination": 0,
+      "note": "matched 6/9 key facts",
+      "answer": "A cartoon image of a couch and a lamp. The couch is blue. The lamp is on a brown box. The lamp is turned yellow. The cat is black. The cat has yellow eyes. The cat has black ears. The couch is on a gray floor. The background is white. The couch is a royal blue color. The lamp is on a brown box.",
+      "error": null
+    },
+    {
+      "id": "B1_water_cycle",
+      "category": "B_Illustrations",
+      "latency_s": 4.14,
+      "ram_mb": 1211.3,
+      "score": 2,
+      "hallucination": 1,
+      "note": "matched 4/9 key facts",
+      "answer": "A diagram shows the weather in the sky. The diagram shows the sun, clouds, and rain. The diagram shows that the sun is going to the left. The clouds are gray. The clouds are labeled as \"cloud\". The diagram shows that the sun is going to the left. The diagram shows that the weather is going to the right. The diagram shows that the weather is going to the left.",
+      "error": null
+    },
+    {
+      "id": "B2_bar_infographic",
+      "category": "B_Illustrations",
+      "latency_s": 4.044,
+      "ram_mb": 1210.1,
+      "score": 4,
+      "hallucination": 0,
+      "note": "matched 6/9 key facts",
+      "answer": "A bar graph that shows the relationship of quarterly users. The bars are green and blue. The bars are labeled as \"75\" and \"100\". The bars are labeled as \"Q1\" and \"Q2\" as \"Q3\" as \"Q4\". The bars are colored blue. The bar is labeled as \"25\" and is colored blue.",
+      "error": null
+    },
+    {
+      "id": "B3_traffic_light",
+      "category": "B_Illustrations",
+      "latency_s": 3.863,
+      "ram_mb": 1212.3,
+      "score": 5,
+      "hallucination": 0,
+      "note": "matched 4/4 key facts",
+      "answer": "A picture of a traffic light. The traffic light is black. There is a red circle in the middle of the traffic light. There are three gray circles under the red circle. There is a word below the traffic light that says STOP. The background of the image is white. The traffic light is black. The traffic light is shaped like a rectangle.",
+      "error": null
+    },
+    {
+      "id": "C1_ui_settings",
+      "category": "C_Icons_UI",
+      "latency_s": 3.349,
+      "ram_mb": 1211.0,
+      "score": 3,
+      "hallucination": 0,
+      "note": "matched 4/8 key facts",
+      "answer": "A white square with a blue circle in the middle has the word Settings written in black. Next to the circle there is a green circle with an O on it. The background is white.",
+      "error": null
+    },
+    {
+      "id": "C2_ui_delete",
+      "category": "C_Icons_UI",
+      "latency_s": 3.271,
+      "ram_mb": 1210.3,
+      "score": 4,
+      "hallucination": 0,
+      "note": "matched 4/7 key facts",
+      "answer": "A red rectangle with a white icon on it that says delete. Next to the red rectangle is a grey rectangle with the word cancel on it. The background is dark.",
+      "error": null
+    },
+    {
+      "id": "C3_ui_browser_bar",
+      "category": "C_Icons_UI",
+      "latency_s": 3.551,
+      "ram_mb": 1208.7,
+      "score": 4,
+      "hallucination": 0,
+      "note": "matched 5/7 key facts",
+      "answer": "A white rectangular rectangular box with a green lock on it. There is a blue magnifying glass on the right side of the box. There is a text on the white box that says https://example.com. The background is white.",
+      "error": null
+    },
+    {
+      "id": "D1_diag_auth",
+      "category": "D_Diagrams",
+      "latency_s": 3.409,
+      "ram_mb": 1209.3,
+      "score": 2,
+      "hallucination": 1,
+      "note": "matched 3/4 key facts",
+      "answer": "A diagram shows the user login flowchart. The diagram shows that the user is using the login. The diagram shows that the user is using the dashboard. The diagram shows that the user is using the dashboard.",
+      "error": null
+    },
+    {
+      "id": "D2_diag_arch",
+      "category": "D_Diagrams",
+      "latency_s": 3.232,
+      "ram_mb": 1211.0,
+      "score": 4,
+      "hallucination": 0,
+      "note": "matched 3/5 key facts",
+      "answer": "A diagram of a web app architecture. The diagram shows a browser, FastAPI, and Database. The diagram shows the relationship between the browser and the Database.",
+      "error": null
+    },
+    {
+      "id": "D3_diag_branch",
+      "category": "D_Diagrams",
+      "latency_s": 4.044,
+      "ram_mb": 1211.6,
+      "score": 3,
+      "hallucination": 0,
+      "note": "matched 3/8 key facts",
+      "answer": "A diagram is showing a box that says \"Valid?\" in the middle. The box is blue and has a white box on it. The box has a red box that says \"Error\" on it. The diagram is drawn with black lines. The diagram is on a white background. The boxes are connected to each other. The boxes are connected to a black line.",
+      "error": null
+    }
+  ]
+}

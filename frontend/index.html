@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JARVIS — AI Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop for drawer -->
+    <div id="navBackdrop" class="nav-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Left Navigation Rail -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">
+          <span class="emblem-ring"></span>
+          <span class="emblem-dot"></span>
+        </div>
+        <div>
+          <div class="brand-name">JARVIS</div>
+          <div class="brand-sub">Desktop Core</div>
+        </div>
+        <button id="navCloseBtn" class="icon-btn mobile-only" type="button" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="home" title="Home Dashboard" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-view="conversations" title="Session Conversations" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H8l-5 4V6a1 1 0 0 1 1-1z"/></svg>
+          <span>Conversations</span>
+        </button>
+        <button class="nav-item" data-view="memory" title="Session & Screen Context" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 2.7 1.5 5 3.8 6.2V19a2 2 0 0 0 2 2h2.4a2 2 0 0 0 2-2v-2.8C17.5 15 19 12.7 19 10a7 7 0 0 0-7-7z"/></svg>
+          <span>Personal Memory</span>
+        </button>
+        <button class="nav-item" data-view="screen" title="Screen Awareness Privacy & Status" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm5 16h8"/></svg>
+          <span>Screen Awareness</span>
+        </button>
+        <button class="nav-item" data-view="status" title="Live System Status" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          <span>System Status</span>
+        </button>
+        <button class="nav-item" data-view="settings" title="Interface Preferences" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="history-section" aria-label="Saved Conversations">
+        <div class="history-header">
+          <span>Chats</span>
+          <button id="newChatBtn" class="mini-btn" type="button" title="Start a new chat">+ New Chat</button>
+        </div>
+        <input id="convSearch" class="conv-search" type="search" placeholder="Search chats..." aria-label="Search saved conversations" />
+        <div id="convList" class="conv-list" role="list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="connPill" class="conn-pill checking" title="FastAPI Backend Connection">
+          <span class="dot"></span>
+          <span id="connText">Checking...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="navOpenBtn" class="icon-btn mobile-only" type="button" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <h1 id="viewTitle">JARVIS</h1>
+          <span id="stateBadge" class="state-badge idle">IDLE</span>
+        </div>
+
+        <div class="topbar-right">
+          <div id="screenBanner" class="hidden" role="status" aria-live="assertive">
+            SCREEN AWARENESS ACTIVE
+          </div>
+          <span id="voiceReadyPill" class="meta-pill" title="Wake Word / Voice Readiness">Voice: Checking</span>
+          <span id="groqHintPill" class="meta-pill" title="Reasoning Provider Status">LLM: Unknown</span>
+          <button id="handsfree" type="button" title="Toggle Hands-Free Wake Word">Hands-free: OFF</button>
+          <button id="settingsShortcut" class="icon-btn" type="button" title="Settings" aria-label="Open Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- View 1: Home Dashboard -->
+      <main id="view-home" class="view active home-command">
+        <section class="hero-stage glass-panel" aria-label="Jarvis Core">
+          <div class="core-hud-tag">NEURAL CORE // ONLINE</div>
+          <div class="orb-wrap" data-state="idle">
+            <canvas id="coreFx" width="240" height="240" aria-hidden="true"></canvas>
+            <div class="orb-halo" aria-hidden="true"></div>
+            <div class="orb-ring orb-ring-outer" aria-hidden="true"></div>
+            <div class="orb-ring orb-ring-mid" aria-hidden="true"></div>
+            <div class="orb-ring orb-ring-inner" aria-hidden="true"></div>
+            <button id="orb" class="idle" type="button" aria-label="Talk to Jarvis">
+              <span class="orb-arc" aria-hidden="true"></span>
+              <span class="orb-core" aria-hidden="true"></span>
+            </button>
+          </div>
+          <canvas id="waveform" width="420" height="54" aria-hidden="true"></canvas>
+          <p id="status" role="status" aria-live="polite">Tap the orb and speak</p>
+          <div class="telemetry-strip" aria-label="Core Telemetry">
+            <div class="tele-chip"><span>AI</span><strong id="teleAI">Auto</strong></div>
+            <div class="tele-chip"><span>VOICE</span><strong id="teleVoice">Standby</strong></div>
+            <div class="tele-chip"><span>SCREEN</span><strong id="teleScreen">Guarded</strong></div>
+          </div>
+        </section>
+
+        <section class="chat-dock glass-panel" aria-label="Conversation">
+          <div class="dock-header">
+            <span id="activeChatTitle">New Chat</span>
+            <div class="dock-actions">
+              <span id="archiveNotice" class="archive-notice hidden">Saved transcript (live backend memory is shared)</span>
+              <button id="clearChatBtn" class="ghost-btn" type="button" title="Clear visible chat & backend session">Clear</button>
+            </div>
+          </div>
+          <div id="chat" aria-live="polite"></div>
+          <div id="typebar">
+            <button id="micBtn" class="icon-btn mic-btn" type="button" title="Push to talk" aria-label="Microphone push-to-talk">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>
+            </button>
+            <input id="textInput" placeholder="Ask Jarvis anything or say 'Hey Jarvis'..." autocomplete="off" aria-label="Ask Jarvis message input" />
+            <button id="stopSpeakBtn" class="stop-btn hidden" type="button" title="Stop speaking" aria-label="Interrupt Jarvis speech">Stop</button>
+            <button id="sendBtn" type="button">Send</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Placeholder / Honest Status Views for Secondary Nav -->
+      <section id="view-conversations" class="view secondary-view hidden" aria-label="Conversations">
+        <div class="glass-panel info-card">
+          <h2>Session Conversations</h2>
+          <p class="muted">Jarvis retains up to 4 recent exchanges in active session memory (10-minute idle TTL). Permanent multi-session history is not yet enabled on the backend.</p>
+          <div class="stat-row"><span>Messages in this view:</span><strong id="convCount">0</strong></div>
+          <button id="startFreshBtn" class="primary-btn" type="button">Start Fresh Session</button>
+        </div>
+      </section>
+
+      <section id="view-memory" class="view secondary-view hidden" aria-label="Personal Memory">
+        <div class="view-grid">
+          <div class="glass-panel info-card">
+            <div class="card-head">
+              <h2>Permanent Personal Memory</h2>
+              <span class="status-tag unavailable">Backend Store Unavailable</span>
+            </div>
+            <p class="muted">
+              Jarvis does <strong>not</strong> currently have a permanent personal-memory database or backend <code>/memory</code> API.
+              Ordinary chat messages are never automatically saved as permanent personal memories.
+            </p>
+            <div class="memory-toolbar">
+              <input id="memSearch" class="conv-search" type="search" placeholder="Personal memory search (requires backend store)" disabled aria-label="Search personal memories" />
+              <select id="memCategory" class="ui-select" disabled aria-label="Filter memory category">
+                <option value="all">All Categories</option>
+                <option value="preferences">Preferences</option>
+                <option value="facts">Personal Facts</option>
+              </select>
+              <button id="memAddBtn" class="mini-btn" type="button" disabled title="Requires backend memory API">+ Add Memory</button>
+            </div>
+            <p class="field-note">Controls above are disabled because no backend personal-memory API is present.</p>
+          </div>
+
+          <div class="glass-panel info-card">
+            <div class="card-head">
+              <h2>Temporary Session &amp; Screen Context</h2>
+              <span class="status-tag active">In-Memory RAM Only</span>
+            </div>
+            <div class="stat-row">
+              <span>Temporary Conversation Context</span>
+              <strong>Up to 4 turns · 10 min TTL</strong>
+            </div>
+            <div class="stat-row">
+              <span>Screen Awareness Context (Text-Only)</span>
+              <strong>Max 6,000 chars · 5 min TTL</strong>
+            </div>
+            <div class="stat-row">
+              <span>Saved Chat Transcripts (Browser)</span>
+              <strong id="memSavedChatsCount">0 chats in localStorage</strong>
+            </div>
+            <div class="btn-row">
+              <button id="clearBackendMemBtn" class="ghost-btn-border" type="button">Clear Conversation Context</button>
+              <button id="clearScreenCtxBtn" class="primary-btn" type="button">Clear Screen Context</button>
+            </div>
+          </div>
+
+          <div class="glass-panel info-card full-span">
+            <h2>Privacy &amp; Memory Transparency</h2>
+            <ul class="info-list">
+              <li><strong>What Jarvis remembers:</strong> Only your last few conversation turns and (when explicitly authorized) a short text summary of your screen.</li>
+              <li><strong>Where data lives:</strong> Active AI context is stored in local server RAM only; saved chat transcripts and UI preferences are stored locally in your browser's <code>localStorage</code>.</li>
+              <li><strong>Expiry &amp; deletion:</strong> Screen context auto-expires after 5 minutes; conversation context auto-expires after 10 minutes of silence, or immediately when you click Clear.</li>
+              <li><strong>Screenshots:</strong> Screen captures stay strictly in memory, are never saved to disk, and are never uploaded as images.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-screen" class="view secondary-view hidden" aria-label="Screen Awareness">
+        <div class="glass-panel info-card">
+          <h2>Screen Awareness (Read-Only)</h2>
+          <p class="muted">Activated only by explicit voice or text commands (e.g., <em>"What is written on my screen?"</em> or <em>"Explain this error."</em>). Screenshots stay in memory, are never saved to disk, and are never uploaded externally.</p>
+          <div class="stat-row"><span>Current Capture State:</span><strong id="screenDetailState">Idle</strong></div>
+        </div>
+      </section>
+
+      <section id="view-status" class="view secondary-view hidden" aria-label="System Status">
+        <div class="status-toolbar glass-panel">
+          <div class="status-toolbar-left">
+            <h2>System Status &amp; Diagnostics</h2>
+            <span id="statOverallBadge" class="status-tag unknown">Checking...</span>
+          </div>
+          <div class="status-toolbar-right">
+            <span class="muted">Last refresh: <strong id="statLastRefresh">Never</strong></span>
+            <button id="refreshStatusBtn" class="ghost-btn-border" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <div class="view-grid">
+          <div class="glass-panel info-card">
+            <div class="card-head">
+              <h3>Core Application</h3>
+              <span id="badgeCore" class="status-tag unknown">Unknown</span>
+            </div>
+            <div class="stat-row"><span>FastAPI Backend</span><strong id="statBackend">Checking...</strong></div>
+            <div class="stat-row"><span>Frontend Connection</span><strong id="statFrontend">Checking...</strong></div>
+            <div class="stat-row"><span>Application Uptime</span><strong id="statUptime">Unavailable</strong></div>
+          </div>
+
+          <div class="glass-panel info-card">
+            <div class="card-head">
+              <h3>AI Providers</h3>
+              <span id="badgeAI" class="status-tag unknown">Unknown</span>
+            </div>
+            <div class="stat-row"><span>Active Provider</span><strong id="statActiveAI">Unavailable</strong></div>
+            <div class="stat-row"><span>Groq Availability</span><strong id="statGroq">Unavailable</strong></div>
+            <div class="stat-row"><span>Local Qwen</span><strong id="statQwen">Unavailable</strong></div>
+            <div class="stat-row"><span>Fallback Status</span><strong id="statFallback">Unavailable</strong></div>
+          </div>
+
+          <div class="glass-panel info-card">
+            <div class="card-head">
+              <h3>Voice Services</h3>
+              <span id="badgeVoice" class="status-tag unknown">Unknown</span>
+            </div>
+            <div class="stat-row"><span>Browser Microphone</span><strong id="statMic">Unknown</strong></div>
+            <div class="stat-row"><span>Wake-Word Service</span><strong id="statWake">Checking...</strong></div>
+            <div class="stat-row"><span>Speech-to-Text (Backend)</span><strong id="statSTT">Unavailable</strong></div>
+            <div class="stat-row"><span>Text-to-Speech</span><strong id="statTTS">Unavailable</strong></div>
+            <div class="stat-row"><span>Audio Playback</span><strong id="statPlayback">Idle</strong></div>
+          </div>
+
+          <div class="glass-panel info-card">
+            <div class="card-head">
+              <h3>Screen Awareness</h3>
+              <span id="badgeScreen" class="status-tag unknown">Unknown</span>
+            </div>
+            <div class="stat-row"><span>Permission Model</span><strong id="statScreenPerm">Unavailable</strong></div>
+            <div class="stat-row"><span>Capture &amp; OCR</span><strong id="statScreenOCR">Unavailable</strong></div>
+            <div class="stat-row"><span>OpenCV Analysis</span><strong id="statScreenCV">Unavailable</strong></div>
+            <div class="stat-row"><span>Florence-2 VLM</span><strong id="statScreenVLM">Unavailable</strong></div>
+            <div class="stat-row"><span>Current Activity</span><strong id="statScreen">Idle</strong></div>
+          </div>
+
+          <div class="glass-panel info-card">
+            <div class="card-head">
+              <h3>Desktop Automation (MCP)</h3>
+              <span id="badgeMCP" class="status-tag unknown">Unknown</span>
+            </div>
+            <div class="stat-row"><span>MCP Connection</span><strong id="statMCP">Unavailable</strong></div>
+            <div class="stat-row"><span>Desktop Server</span><strong id="statMCPServer">Unavailable</strong></div>
+            <div class="stat-row"><span>Available Tools</span><strong id="statMCPTools">Unavailable</strong></div>
+          </div>
+
+          <div class="glass-panel info-card">
+            <div class="card-head">
+              <h3>Resource Monitoring</h3>
+              <span id="badgeResources" class="status-tag unknown">Unknown</span>
+            </div>
+            <div class="stat-row"><span>CPU Usage</span><strong id="statCPU">Unavailable</strong></div>
+            <div class="stat-row"><span>System RAM</span><strong id="statRAM">Unavailable</strong></div>
+            <div class="stat-row"><span>Available Memory</span><strong id="statAvailRAM">Unavailable</strong></div>
+            <div class="stat-row"><span>Jarvis Process RSS</span><strong id="statProcRAM">Unavailable</strong></div>
+          </div>
+
+          <div class="glass-panel info-card full-span">
+            <div class="card-head">
+              <h3>Diagnostics &amp; Event Log</h3>
+              <span class="muted">Bounded in-memory events (no secrets or prompts)</span>
+            </div>
+            <div id="diagLogList" class="diag-list" aria-live="polite">
+              <div class="diag-empty">No diagnostic events recorded.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view secondary-view hidden" aria-label="Settings">
+        <div class="view-grid">
+          <div class="glass-panel info-card">
+            <h2>Appearance &amp; Theme</h2>
+            <p class="muted">Saved locally in your browser (<code>jarvis_ui_prefs_v3</code>).</p>
+            <label class="select-row" for="prefTheme">
+              <span>Theme</span>
+              <select id="prefTheme" class="ui-select">
+                <option value="midnight">Midnight Navy (Default)</option>
+                <option value="obsidian">Obsidian Slate</option>
+                <option value="aurora">Aurora Indigo</option>
+              </select>
+            </label>
+            <label class="select-row" for="prefAccent">
+              <span>Accent Color</span>
+              <select id="prefAccent" class="ui-select">
+                <option value="cyan">Electric Cyan (Default)</option>
+                <option value="blue">Cobalt Blue</option>
+                <option value="violet">Holographic Violet</option>
+                <option value="emerald">Emerald</option>
+              </select>
+            </label>
+            <label class="select-row" for="prefOrbIntensity">
+              <span>Orb Animation Intensity</span>
+              <select id="prefOrbIntensity" class="ui-select">
+                <option value="subtle">Subtle</option>
+                <option value="normal">Normal (Default)</option>
+                <option value="vivid">Vivid</option>
+              </select>
+            </label>
+            <label class="select-row" for="prefFontScale">
+              <span>Font Scale</span>
+              <select id="prefFontScale" class="ui-select">
+                <option value="compact">Compact (14px)</option>
+                <option value="normal">Normal (16px)</option>
+                <option value="large">Large (18px)</option>
+              </select>
+            </label>
+            <label class="toggle-row">
+              <input id="prefWaveform" type="checkbox" checked />
+              <span>Show live audio waveform</span>
+            </label>
+            <label class="toggle-row">
+              <input id="prefReducedMotion" type="checkbox" />
+              <span>Force reduced motion animations</span>
+            </label>
+            <label class="toggle-row">
+              <input id="prefHighContrast" type="checkbox" />
+              <span>High-contrast borders &amp; text</span>
+            </label>
+          </div>
+
+          <div class="glass-panel info-card">
+            <h2>Voice &amp; Speech</h2>
+            <p class="muted">Applies to playback and browser speech fallback.</p>
+            <label class="select-row" for="prefVoiceMode">
+              <span>TTS Playback Mode</span>
+              <select id="prefVoiceMode" class="ui-select">
+                <option value="auto">Edge TTS + Browser Fallback</option>
+                <option value="browser">Browser Speech Only</option>
+              </select>
+            </label>
+            <label class="select-row" for="prefBrowserVoice">
+              <span>Browser Fallback Voice</span>
+              <select id="prefBrowserVoice" class="ui-select">
+                <option value="">System Default</option>
+              </select>
+            </label>
+            <label class="select-row" for="prefLanguage">
+              <span>Speech Fallback Language</span>
+              <select id="prefLanguage" class="ui-select">
+                <option value="en-IN">English (India) / Hinglish</option>
+                <option value="en-US">English (US)</option>
+                <option value="en-GB">English (UK)</option>
+              </select>
+            </label>
+            <label class="range-row" for="prefSpeechRate">
+              <span>Speech rate: <strong id="prefSpeechRateVal">1.0x</strong></span>
+              <input id="prefSpeechRate" type="range" min="0.8" max="1.3" step="0.05" value="1.0" />
+            </label>
+            <label class="range-row" for="prefSpeechVolume">
+              <span>Speech volume: <strong id="prefSpeechVolumeVal">100%</strong></span>
+              <input id="prefSpeechVolume" type="range" min="0.2" max="1.0" step="0.1" value="1.0" />
+            </label>
+            <label class="toggle-row">
+              <input id="prefBeep" type="checkbox" checked />
+              <span>Play wake-word confirmation tone</span>
+            </label>
+            <div class="btn-row">
+              <button id="previewVoiceBtn" class="ghost-btn-border" type="button">Preview Voice</button>
+            </div>
+          </div>
+
+          <div class="glass-panel info-card">
+            <h2>Interaction &amp; Chat Display</h2>
+            <p class="muted">Customize input shortcuts and message layout.</p>
+            <label class="toggle-row">
+              <input id="prefFollowUp" type="checkbox" checked />
+              <span>Auto-listen for follow-up in hands-free mode</span>
+            </label>
+            <label class="toggle-row">
+              <input id="prefEnterToSend" type="checkbox" checked />
+              <span>Press Enter to send (unchecked = Ctrl+Enter)</span>
+            </label>
+            <label class="toggle-row">
+              <input id="prefShortcuts" type="checkbox" checked />
+              <span>Keyboard shortcuts (Ctrl+K focus, Esc stop)</span>
+            </label>
+            <label class="toggle-row">
+              <input id="prefTimestamps" type="checkbox" checked />
+              <span>Show message timestamps</span>
+            </label>
+            <label class="toggle-row">
+              <input id="prefCompactChat" type="checkbox" />
+              <span>Compact conversation spacing</span>
+            </label>
+          </div>
+
+          <div class="glass-panel info-card">
+            <h2>AI Providers (Read-Only)</h2>
+            <p class="muted">Configured via server environment; credentials are never exposed.</p>
+            <div class="stat-row"><span>Primary Provider</span><strong id="prefAIPrimary">Checking...</strong></div>
+            <div class="stat-row"><span>Fallback Status</span><strong id="prefAIFallback">Checking...</strong></div>
+            <div class="stat-row"><span>Active Model</span><strong id="prefAIModel">Checking...</strong></div>
+            <div class="stat-row"><span>Response Style</span><strong>Balanced (Server-managed)</strong></div>
+            <div class="stat-row"><span>Screen Awareness Tokens</span><strong>Single-Use (Locked)</strong></div>
+          </div>
+
+          <div class="glass-panel info-card full-span">
+            <h2>Configuration Export, Import &amp; Reset</h2>
+            <p class="muted">Exports only local UI preferences (never API keys, tokens, or chat history).</p>
+            <div class="btn-row">
+              <div class="btn-group">
+                <button id="exportPrefsBtn" class="ghost-btn-border" type="button">Export JSON</button>
+                <button id="importPrefsBtn" class="ghost-btn-border" type="button">Import JSON</button>
+                <input id="importPrefsFile" type="file" accept=".json,application/json" class="hidden" />
+              </div>
+              <span id="settingsFeedback" class="muted" aria-live="polite"></span>
+              <button id="resetPrefsBtn" class="ghost-btn-border danger" type="button">Reset Defaults</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
