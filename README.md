@@ -52,6 +52,11 @@ Jarvis uses a multi-layer approach to understand and process user requests.
                      v
                User Response
 ```
+## 📸 Screenshots
+
+### Jarvis Main Interface
+
+![Jarvis Main Interface](screenshots/jarvis-main.png)
 
 ## 🛠️ Tech Stack
 
